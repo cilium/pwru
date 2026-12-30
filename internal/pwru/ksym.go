@@ -2,6 +2,7 @@ package pwru
 
 import (
 	"bufio"
+	"fmt"
 	"os"
 	"sort"
 	"strconv"
@@ -38,6 +39,9 @@ func (a *Addr2Name) findNearestSym(ip uint64) string {
 		} else {
 			j = h
 		}
+	}
+	if i == 0 {
+		return fmt.Sprintf("0x%x", ip)
 	}
 	return strings.Replace(a.Addr2NameSlice[i-1].name, "\t", "", -1)
 }
