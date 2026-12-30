@@ -17,6 +17,27 @@ func TestAddr2Name_findNearestSym(t *testing.T) {
 		want   string
 	}{
 		{
+			name: "Empty symbol list",
+			args: args{ip: 0x123},
+			want: "0x123",
+		},
+		{
+			name: "Address before first symbol",
+			fields: fields{
+				Addr2NameSlice: []*ksym{{addr: 0x100, name: "test"}},
+			},
+			args: args{ip: 0xff},
+			want: "0xff",
+		},
+		{
+			name: "Address matches first symbol",
+			fields: fields{
+				Addr2NameSlice: []*ksym{{addr: 0x100, name: "test"}},
+			},
+			args: args{ip: 0x100},
+			want: "test",
+		},
+		{
 			name: "Correctly find the symbol in the middle",
 			fields: fields{
 				Addr2NameMap: nil,
